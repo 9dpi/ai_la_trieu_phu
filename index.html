@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai Là Triệu Phú — Game Show</title>
+    <meta name="description" content="Trò chơi Ai Là Triệu Phú online — Thử thách kiến thức với 15 câu hỏi để giành 150 triệu đồng!">
+    <meta property="og:title" content="Ai Là Triệu Phú — Game Show">
+    <meta property="og:description" content="Thử thách kiến thức của bạn với game Ai Là Triệu Phú!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ══════ START SCREEN ══════ -->
+    <div id="screen-start" class="screen active">
+        <div class="start-container">
+            <div class="logo-glow"></div>
+            <h1 class="game-title">AI LÀ<br><span class="highlight">TRIỆU PHÚ</span></h1>
+            <p class="game-subtitle">15 câu hỏi — 150.000.000đ</p>
+            <button id="btn-start" class="btn-start">
+                <span>BẮT ĐẦU CHƠI</span>
+                <div class="btn-shine"></div>
+            </button>
+            <div class="start-info">
+                <div class="info-item">📝 15 Câu hỏi</div>
+                <div class="info-item">⏱️ Giới hạn thời gian</div>
+                <div class="info-item">🛟 3 Quyền trợ giúp</div>
+            </div>
+        </div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- ══════ GAME SCREEN ══════ -->
+    <div id="screen-game" class="screen">
+        <div class="game-layout">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="lifelines">
+                    <button id="lifeline-5050" class="lifeline-btn" title="50:50">
+                        <span class="lifeline-icon">50:50</span>
+                    </button>
+                    <button id="lifeline-phone" class="lifeline-btn" title="Gọi điện người thân">
+                        <span class="lifeline-icon">📞</span>
+                    </button>
+                    <button id="lifeline-audience" class="lifeline-btn" title="Hỏi ý kiến khán giả">
+                        <span class="lifeline-icon">👥</span>
+                    </button>
+                </div>
+
+                <div class="timer-container">
+                    <svg class="timer-svg" viewBox="0 0 100 100">
+                        <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                        <circle id="timer-ring" class="timer-ring" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <span id="timer-text" class="timer-text">30</span>
+                </div>
+
+                <button id="btn-stop" class="btn-stop">DỪNG CUỘC CHƠI</button>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-main">
+                <div class="question-area">
+                    <div class="question-number" id="question-number">Câu hỏi 1 / 15</div>
+                    <div class="question-box">
+                        <p id="question-text" class="question-text">Đang tải câu hỏi...</p>
+                    </div>
+                </div>
+
+                <div class="answers-grid">
+                    <button class="answer-btn" data-index="0" id="answer-0">
+                        <span class="answer-letter">A</span>
+                        <span class="answer-text" id="answer-text-0"></span>
+                    </button>
+                    <button class="answer-btn" data-index="1" id="answer-1">
+                        <span class="answer-letter">B</span>
+                        <span class="answer-text" id="answer-text-1"></span>
+                    </button>
+                    <button class="answer-btn" data-index="2" id="answer-2">
+                        <span class="answer-letter">C</span>
+                        <span class="answer-text" id="answer-text-2"></span>
+                    </button>
+                    <button class="answer-btn" data-index="3" id="answer-3">
+                        <span class="answer-letter">D</span>
+                        <span class="answer-text" id="answer-text-3"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prize Ladder -->
+            <div class="prize-sidebar">
+                <div class="prize-ladder" id="prize-ladder"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════ GAME OVER SCREEN ══════ -->
+    <div id="screen-gameover" class="screen">
+        <div class="gameover-container">
+            <div id="gameover-icon" class="gameover-icon">🏆</div>
+            <h2 id="gameover-title" class="gameover-title">Chúc mừng!</h2>
+            <p id="gameover-message" class="gameover-message">Bạn đã chiến thắng</p>
+            <div class="gameover-prize" id="gameover-prize">150.000.000đ</div>
+            <button id="btn-replay" class="btn-start">
+                <span>CHƠI LẠI</span>
+                <div class="btn-shine"></div>
+            </button>
+        </div>
+        <div id="confetti-container" class="confetti-container"></div>
+    </div>
+
+    <!-- ══════ AUDIENCE MODAL ══════ -->
+    <div id="modal-audience" class="modal">
+        <div class="modal-content">
+            <h3>📊 Ý kiến khán giả</h3>
+            <div class="audience-chart" id="audience-chart"></div>
+            <button class="modal-close" id="close-audience">ĐÓNG</button>
+        </div>
+    </div>
+
+    <!-- ══════ PHONE MODAL ══════ -->
+    <div id="modal-phone" class="modal">
+        <div class="modal-content">
+            <h3>📞 Gọi điện cho người thân</h3>
+            <div class="phone-call">
+                <div class="phone-avatar">👤</div>
+                <div class="phone-timer" id="phone-timer">30</div>
+                <p class="phone-dialogue" id="phone-dialogue">Đang kết nối...</p>
+            </div>
+            <button class="modal-close" id="close-phone">ĐÓNG</button>
+        </div>
+    </div>
+
+    <!-- Sound Toggle -->
+    <button id="btn-sound" class="btn-sound" title="Bật/Tắt âm thanh">🔊</button>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
