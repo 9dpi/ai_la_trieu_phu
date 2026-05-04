@@ -25,7 +25,7 @@ if "%commitMsg%"=="" (
 
 echo.
 echo Dang push len GitHub...
-git push -u origin main
+git push -u origin master
 
 echo.
 echo ====================================
